@@ -14,12 +14,13 @@
  * Comment(s)   : Исследование точности обнаружения протечки с помощью датчика расходы воды, вариант 3                *
  ************************************************************/
 
-#include <iostream>  // для вывода в консоль (cout) и ввода (cin)
-#include <iomanip>   // для ровной таблицы (setw, setprecision)
-#include <cstdlib>   // для rand() и srand()
-#include <ctime>     // для time(0), чтобы числа каждый раз были разные
+#include <iostream> // для вывода в консоль (cout) и ввода (cin)
+#include <iomanip>  // для ровной таблицы (setw, setprecision)
+#include <cstdlib>  // для rand() и srand()
+#include <ctime>    // для time(0), чтобы числа каждый раз были разные
+#ifdef _WIN32
 #include <windows.h> // для настройки русского языка в консоли
-
+#endif
 using namespace std;
 
 // Прототипы наших функций
@@ -30,9 +31,10 @@ void runSeries(int interval, double threshold, int numRuns, bool zeroNoise);
 
 int main()
 {
+#ifdef _WIN32
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
-
+#endif
     // Запускаем генератор случайных чисел от текущего времени
     srand((unsigned int)time(0));
 
